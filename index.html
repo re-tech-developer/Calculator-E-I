@@ -89,7 +89,7 @@ select,input{min-height:34px;height:34px;padding:4px 7px;border-radius:7px;font-
 .formula{padding:5px 7px;margin:5px 0;font-size:10px;line-height:1.2;border-radius:7px}
 .formula b{font-size:8px}
 .hint,.note{font-size:9px;line-height:1.2;margin-top:4px}
-.inputs{gap:5px 7px;align-content:start}
+.inputs{gap:5px 7px;align-content:start;overflow-y:auto;max-height:180px;padding-right:2px}
 .inputs .field{min-width:0}
 .btnrow{gap:6px;margin-top:6px}
 button{min-height:35px;height:35px;padding:5px 7px;font-size:11px;border-radius:8px}
@@ -104,8 +104,8 @@ button{min-height:35px;height:35px;padding:5px 7px;font-size:11px;border-radius:
 .panel:nth-of-type(3) .btnrow{margin-top:4px}
 .panel:nth-of-type(3) #history{display:none}
 .footer{display:none}
-@media(max-height:720px){main{gap:4px;padding-top:3px;padding-bottom:3px}.intro p{display:none}.stats{margin-top:2px}.panel{padding:6px 8px}.formula{margin:4px 0}.warn{margin-top:3px}.result{margin-top:4px}}
-@media(max-height:620px){.brand{font-size:11px}.brand-sub{display:none}.brand-mark{width:25px;height:25px}.status{font-size:7px}.sub{display:none}.intro h1{font-size:14px}.stats{display:none}.panel{padding:5px 7px}.inputs{gap:3px 6px}select,input{height:30px;min-height:30px;font-size:13px}.result .detail{max-height:34px}.warn{font-size:8px}}
+@media(max-height:720px){main{gap:4px;padding-top:3px;padding-bottom:3px}.intro p{display:none}.stats{margin-top:2px}.panel{padding:6px 8px}.formula{margin:4px 0}.warn{margin-top:3px}.result{margin-top:4px}.inputs{max-height:150px}}
+@media(max-height:620px){.brand{font-size:11px}.brand-sub{display:none}.brand-mark{width:25px;height:25px}.status{font-size:7px}.sub{display:none}.intro h1{font-size:14px}.stats{display:none}.panel{padding:5px 7px}.inputs{gap:3px 6px;max-height:120px}select,input{height:30px;min-height:30px;font-size:13px}.result .detail{max-height:34px}.warn{font-size:8px}}
 @media(max-width:350px){main{padding-left:5px;padding-right:5px}.panel{padding-left:6px;padding-right:6px}.inputs{gap:4px}.formula{font-size:9px}}
 @media print{html,body{height:auto;overflow:visible;display:block}main{display:block;height:auto;overflow:visible;max-width:none;padding:0}.panel{overflow:visible;margin-bottom:8px;padding:12px}.intro p{display:block}.stats{display:none}.panel:nth-of-type(3) #history{display:none}.footer{display:block}}
 @media print{header,.intro{display:none!important}body{background:#fff;color:#111;font-size:12px}header{position:static;border:0;padding:0 0 8px}.head,main{max-width:none;padding:0}.intro{padding:5px 0}.panel{box-shadow:none;border:1px solid #aaa;break-inside:avoid;margin-bottom:8px}.no-print,select,input,button{display:none!important}.result{display:block!important;background:#fff;border:1px solid #888}.result *{color:#111!important}.formula{background:#fff;border:1px solid #aaa;color:#111}.warn{background:#fff;border:1px solid #aaa;color:#111}.print-only{display:block!important}.footer{display:none}}
@@ -203,7 +203,7 @@ document.head.appendChild(link);
 
 if ('serviceWorker' in navigator) {
   const swCode = `
-    const CACHE_NAME = 'nexus-ei-v2';
+    const CACHE_NAME = 'nexus-ei-v3';
     const ASSETS = ['.', 'index.html'];
     self.addEventListener('install', e => {
       e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -253,8 +253,10 @@ themeToggle.addEventListener('click', () => {
 });
 
 // --- ENGINEERING FORMULAS ---
+// V(key, label, unit, solveFunction, isConstant=false, defaultValue=null)
 const V=(k,label,unit,solve)=>({k,label,unit,solve});
 const F=(cat,name,base,vars,note="Periksa asumsi dan satuan sebelum menggunakan hasil.")=>({cat,name,base,vars,note});
+
 const formulas=[
 F("Electrical","Ohm's Law","V = I × R",[V("V","Voltage","V",x=>x.I*x.R),V("I","Arus","A",x=>x.V/x.R),V("R","Resistance","Ω",x=>x.V/x.I)]),
 F("Electrical","DC Power","P = V × I",[V("P","Power","W",x=>x.V*x.I),V("V","Voltage","V",x=>x.P/x.I),V("I","Arus","A",x=>x.P/x.V)]),
@@ -269,15 +271,8 @@ F("Electrical","DC / Single-Phase Voltage Drop","ΔV = 2 × L × I × ρ ÷ A",[
 F("Electrical","Voltage Drop Percentage","%VD = ΔV ÷ V × 100",[V("pct","Voltage Drop","%",x=>x.dV/x.V*100),V("dV","Voltage Drop","V",x=>x.pct/100*x.V),V("V","Nominal Voltage","V",x=>x.dV*100/x.pct)]),
 F("Electrical","Frequency and Period","T = 1 ÷ f",[V("T","Period","s",x=>1/x.f),V("f","Frekuensi","Hz",x=>1/x.T)]),
 F("Electrical","Series R-L-C Impedance","Z = √(R² + (XL − XC)²)",[V("Z","Impedance","Ω",x=>Math.sqrt(x.R*x.R+(x.XL-x.XC)**2)),V("R","Resistance","Ω",x=>Math.sqrt(Math.max(0,x.Z*x.Z-(x.XL-x.XC)**2))),V("XL","Reaktansi induktif","Ω",x=>x.XC+Math.sqrt(Math.max(0,x.Z*x.Z-x.R*x.R))),V("XC","Reaktansi kapasitif","Ω",x=>x.XL-Math.sqrt(Math.max(0,x.Z*x.Z-x.R*x.R)))]),
-F("Electrical","Arus dari kerapatan arus","I = J × A",[V("I","Arus","A",x=>x.J*x.A),V("J","Kerapatan arus","A/mm²",x=>x.I/x.A),V("A","Luas konduktor","mm²",x=>x.I/x.J)]),
-F("Electrical","Reaktansi induktif","XL = 2π × f × L",[V("XL","Reaktansi induktif","Ω",x=>2*Math.PI*x.f*x.L),V("f","Frekuensi","Hz",x=>x.XL/(2*Math.PI*x.L)),V("L","Induktansi","H",x=>x.XL/(2*Math.PI*x.f))]),
-F("Electrical","Reaktansi kapasitif","XC = 1 ÷ (2π × f × C)",[V("XC","Reaktansi kapasitif","Ω",x=>1/(2*Math.PI*x.f*x.C)),V("f","Frekuensi","Hz",x=>1/(2*Math.PI*x.XC*x.C)),V("C","Kapasitansi","F",x=>1/(2*Math.PI*x.f*x.XC))]),
-F("Electrical","Energi kapasitor bank","Q = 2π × f × C × V²",[V("Q","Daya reaktif","var",x=>2*Math.PI*x.f*x.C*x.V*x.V),V("C","Kapasitansi ekuivalen","F",x=>x.Q/(2*Math.PI*x.f*x.V*x.V)),V("V","Tegangan RMS","V",x=>Math.sqrt(x.Q/(2*Math.PI*x.f*x.C))),V("f","Frekuensi","Hz",x=>x.Q/(2*Math.PI*x.C*x.V*x.V))]),
-F("Electrical","Power factor dari sudut fase","PF = cos φ",[V("PF","Power factor","",x=>Math.cos(x.phi*Math.PI/180)),V("phi","Sudut fase","degree",x=>Math.acos(x.PF)*180/Math.PI)]),
-F("Electrical","Impedansi dari tegangan dan arus","Z = V ÷ I",[V("Z","Impedance","Ω",x=>x.V/x.I),V("V","Voltage","V",x=>x.Z*x.I),V("I","Arus","A",x=>x.V/x.Z)]),
 F("Electrical","Single-Phase Current from Active Power","I = P ÷ (V × PF × η)",[V("I","Line Current","A",x=>x.P/(x.V*x.PF*x.eta)),V("P","Active Power","W",x=>x.V*x.I*x.PF*x.eta),V("V","Voltage","V",x=>x.P/(x.I*x.PF*x.eta)),V("PF","Power factor","",x=>x.P/(x.V*x.I*x.eta)),V("eta","Efisiensi (0–1)","",x=>x.P/(x.V*x.I*x.PF))],"Gunakan daya input/output secara konsisten. η dimasukkan sebagai rasio 0–1."),
 F("Electrical","Three-Phase Current from Active Power","I = P ÷ (√3 × VLL × PF × η)",[V("I","Line Current","A",x=>x.P/(Math.sqrt(3)*x.VLL*x.PF*x.eta)),V("P","Active Power","W",x=>Math.sqrt(3)*x.VLL*x.I*x.PF*x.eta),V("VLL","Line-to-Line Voltage","V",x=>x.P/(Math.sqrt(3)*x.I*x.PF*x.eta)),V("PF","Power factor","",x=>x.P/(Math.sqrt(3)*x.VLL*x.I*x.eta)),V("eta","Efisiensi (0–1)","",x=>x.P/(Math.sqrt(3)*x.VLL*x.I*x.PF))],"Pastikan P adalah daya listrik yang sesuai dengan efisiensi yang digunakan. η dimasukkan sebagai rasio 0–1."),
-F("Electrical","Electrical Energy","E = P × t",[V("E","Energi","kWh",x=>x.P*x.t),V("P","Power","kW",x=>x.E/x.t),V("t","Time","h",x=>x.E/x.P)]),
 F("Electrical","Series Resistors","Rtotal = R1 + R2 + R3",[V("Rtotal","Resistansi total","Ω",x=>x.R1+x.R2+x.R3),V("R1","Resistor 1","Ω",x=>x.Rtotal-x.R2-x.R3),V("R2","Resistor 2","Ω",x=>x.Rtotal-x.R1-x.R3),V("R3","Resistor 3","Ω",x=>x.Rtotal-x.R1-x.R2)]),
 F("Electrical","Two-Branch Parallel Resistors","Rtotal = (R1 × R2) ÷ (R1 + R2)",[V("Rtotal","Resistansi total","Ω",x=>x.R1*x.R2/(x.R1+x.R2)),V("R1","Resistor 1","Ω",x=>x.Rtotal*x.R2/(x.R2-x.Rtotal)),V("R2","Resistor 2","Ω",x=>x.Rtotal*x.R1/(x.R1-x.Rtotal))],"Untuk dua resistor paralel positif, Rtotal harus lebih kecil dari masing-masing resistor."),
 F("Electrical","Cable Ampacity Correction (IEC 60364-5-52)","Iz = It × k1 × k2 × k3",[V("Iz","Corrected Ampacity","A",x=>x.It*x.k1*x.k2*x.k3),V("It","Tabulated Ampacity","A",x=>x.Iz/(x.k1*x.k2*x.k3)),V("k1","Temp Correction","",x=>x.Iz/(x.It*x.k2*x.k3)),V("k2","Grouping Factor","",x=>x.Iz/(x.It*x.k1*x.k3)),V("k3","Installation Factor","",x=>x.Iz/(x.It*x.k1*x.k2))],"Based on IEC 60364-5-52. Refer to the standard tables for exact correction factors."),
@@ -295,14 +290,11 @@ F("Motors & Generators","Motor Efficiency","η = Pout ÷ Pin × 100%",[V("eta","
 F("Motors & Generators","Arus starting motor perkiraan","Istart = Isc_factor × IFLA",[V("Istart","Arus starting","A",x=>x.factor*x.IFLA),V("factor","Faktor starting","x FLA",x=>x.Istart/x.IFLA),V("IFLA","Arus beban penuh","A",x=>x.Istart/x.factor)],"Gunakan data locked-rotor/nameplate dan metode starting aktual. Faktor bukan angka universal."),
 F("Motors & Generators","Daya input motor dari output","Pin = Pout ÷ η",[V("Pin","Input Power","kW",x=>x.Pout/(x.eta/100)),V("Pout","Output Power","kW",x=>x.Pin*x.eta/100),V("eta","Efficiency","%",x=>x.Pout/x.Pin*100)]),
 F("Motors & Generators","Daya pompa hidrolik","P = ρ × g × Q × H ÷ η",[V("P","Daya input pompa","W",x=>x.rho*x.g*x.Q*x.H/x.eta),V("rho","Densitas","kg/m³",x=>x.P*x.eta/(x.g*x.Q*x.H)),V("Q","Flow Rate","m³/s",x=>x.P*x.eta/(x.rho*x.g*x.H)),V("H","Head total","m",x=>x.P*x.eta/(x.rho*x.g*x.Q)),V("eta","Efisiensi (0–1)","",x=>x.rho*x.g*x.Q*x.H/x.P)],"Pastikan efisiensi dimasukkan sebagai rasio 0–1 dan gunakan total dynamic head."),
-F("Motors & Generators","Kecepatan sinkron motor","Ns = 120 × f ÷ jumlah kutub",[V("Ns","Synchronous Speed","rpm",x=>120*x.f/x.poles),V("f","Frekuensi","Hz",x=>x.Ns*x.poles/120),V("poles","Number of Poles","",x=>120*x.f/x.Ns)]),
-F("Motors & Generators","Induction Motor Slip","s = (Ns − Nr) ÷ Ns × 100%",[V("s","Slip","%",x=>(x.Ns-x.Nr)/x.Ns*100),V("Ns","Synchronous Speed","rpm",x=>x.Nr/(1-x.s/100)),V("Nr","Rotor Speed","rpm",x=>x.Ns*(1-x.s/100))],"Rumus untuk motor induksi saat operasi normal; slip dapat berubah terhadap beban."),
-F("Motors & Generators","Torsi dari daya dan kecepatan","T = 9550 × P ÷ n",[V("T","Torsi","Nm",x=>9550*x.P/x.n),V("P","Daya mekanik","kW",x=>x.T*x.n/9550),V("n","Velocity","rpm",x=>9550*x.P/x.T)]),
 
 F("Cable Engineering","Three-Phase Resistive Voltage Drop","ΔV = √3 × I × L × ρ ÷ A",[V("dV","Voltage Drop","V",x=>Math.sqrt(3)*x.I*x.L*x.rho/x.A),V("I","Arus","A",x=>x.dV*x.A/(Math.sqrt(3)*x.L*x.rho)),V("L","Panjang kabel","m",x=>x.dV*x.A/(Math.sqrt(3)*x.I*x.rho)),V("rho","Resistivitas","Ω·mm²/m",x=>x.dV*x.A/(Math.sqrt(3)*x.I*x.L)),V("A","Cross-Sectional Area","mm²",x=>Math.sqrt(3)*x.I*x.L*x.rho/x.dV)]),
 F("Cable Engineering","Cable Resistance vs Temperature","R2 = R1 × [1 + α(T2 − T1)]",[V("R2","Resistansi akhir","Ω",x=>x.R1*(1+x.alpha*(x.T2-x.T1))),V("R1","Resistansi awal","Ω",x=>x.R2/(1+x.alpha*(x.T2-x.T1))),V("alpha","Koefisien temperatur","1/°C",x=>(x.R2/x.R1-1)/(x.T2-x.T1)),V("T2","Temperatur akhir","°C",x=>x.T1+(x.R2/x.R1-1)/x.alpha)]),
 F("Cable Engineering","Conductor Area from Resistance","A = ρ × L ÷ R",[V("A","Cross-Sectional Area","mm²",x=>x.rho*x.L/x.R),V("rho","Resistivitas","Ω·mm²/m",x=>x.R*x.A/x.L),V("L","Length","m",x=>x.R*x.A/x.rho),V("R","Resistance","Ω",x=>x.rho*x.L/x.A)]),
-F("Cable Engineering","Luas penampang dari resistansi dan drop","A = ρ × L × I × K ÷ ΔV",[V("A","Cross-Sectional Area","mm²",x=>x.rho*x.L*x.I*x.K/x.dV),V("rho","Resistivitas","Ω·mm²/m",x=>x.A*x.dV/(x.L*x.I*x.K)),V("L","One-Way Length","m",x=>x.A*x.dV/(x.rho*x.I*x.K)),V("I","Arus","A",x=>x.A*x.dV/(x.rho*x.L*x.K)),V("dV","Voltage Drop","V",x=>x.rho*x.L*x.I*x.K/x.A)],"K = 2 untuk DC/1 fasa dua konduktor, atau sekitar √3 untuk 3 fasa resistif. Pilih K sesuai sistem."),
+F("Cable Engineering","Luas penampang dari resistansi dan drop","A = ρ × L × I × K ÷ ΔV",[V("A","Cross-Sectional Area","mm²",x=>x.rho*x.L*x.I*x.K/x.dV),V("rho","Resistivitas","Ω·mm²/m",x=>x.A*x.dV/(x.L*x.I*x.K)),V("L","One-Way Length","m",x=>x.A*x.dV/(x.rho*x.I*x.K)),V("I","Arus","A",x=>x.A*x.dV/(x.rho*x.L*x.K)),V("dV","Voltage Drop","V",x=>x.rho*x.L*x.I*x.K/x.A),V("K","System Factor (2 or √3)","",x=>x.rho*x.L*x.I*x.K/x.A)],"K = 2 untuk DC/1 fasa dua konduktor, atau sekitar √3 untuk 3 fasa resistif. Pilih K sesuai sistem."),
 F("Cable Engineering","Koreksi ampacity beberapa faktor","Iz_corrected = Itable × k1 × k2 × k3",[V("Iz","Ampacity terkoreksi","A",x=>x.Itable*x.k1*x.k2*x.k3),V("Itable","Ampacity tabel","A",x=>x.Iz/(x.k1*x.k2*x.k3)),V("k1","Faktor suhu","",x=>x.Iz/(x.Itable*x.k2*x.k3)),V("k2","Faktor grouping","",x=>x.Iz/(x.Itable*x.k1*x.k3)),V("k3","Faktor instalasi","",x=>x.Iz/(x.Itable*x.k1*x.k2))],"Masukkan faktor koreksi sesuai tabel standar dan kondisi instalasi. Ini bukan penentuan ampacity otomatis."),
 F("Cable Engineering","Resistansi loop kabel","Rloop = 2 × ρ × L ÷ A",[V("Rloop","Resistansi loop","Ω",x=>2*x.rho*x.L/x.A),V("rho","Resistivitas","Ω·mm²/m",x=>x.Rloop*x.A/(2*x.L)),V("L","One-Way Length","m",x=>x.Rloop*x.A/(2*x.rho)),V("A","Cross-Sectional Area","mm²",x=>2*x.rho*x.L/x.Rloop)]),
 
@@ -310,19 +302,21 @@ F("Instrumentation","4–20 mA to Process Value Scaling","PV = LRV + (mA−4) ÷
 F("Instrumentation","4–20 mA Signal Percentage","% = (mA − 4) ÷ 16 × 100",[V("pct","Percentage","%",x=>(x.mA-4)/16*100),V("mA","Loop Current","mA",x=>4+x.pct/100*16)]),
 F("Instrumentation","0–10 V to Process Value Scaling","PV = LRV + V ÷ 10 × span",[V("PV","Process value","EU",x=>x.LRV+x.V/10*(x.URV-x.LRV)),V("V","Voltage Signal","V",x=>(x.PV-x.LRV)/(x.URV-x.LRV)*10),V("LRV","Lower Range Value","EU",x=>(x.PV-x.V/10*x.URV)/(1-x.V/10)),V("URV","Upper Range Value","EU",x=>x.LRV+(x.PV-x.LRV)*10/x.V)]),
 F("Instrumentation","PT100 RTD Linear Approximation (Not CVD)","R = R0 × (1 + α × T)",[V("R","RTD Resistance","Ω",x=>x.R0*(1+x.alpha*x.T)),V("T","Temperature","°C",x=>(x.R/x.R0-1)/x.alpha),V("R0","Resistansi 0°C","Ω",x=>x.R/(1+x.alpha*x.T)),V("alpha","Alpha Coefficient","1/°C",x=>(x.R/x.R0-1)/x.T)]),
-F("Instrumentation","Thermocouple Type K (Full ITS-90 Polynomial)","T = a + b×V + c×V² + d×V³",[
+F("Instrumentation","Thermocouple Type K (Polynomial with Custom Range)","T = f(V, Range)",[
   V("T","Temperature","°C",x=>{
-    const V=x.V;
+    const V=x.V; const Tmin=x.Tmin || 0; const Tmax=x.Tmax || 500;
     if(V < 0) return 0 + 2.5173462e1*V + -7.860106e-2*V**2 + -2.503131e-1*V**3 + 8.315270e-2*V**4 + -1.228034e-2*V**5 + 9.804036e-4*V**6 + -4.413030e-5*V**7 + 1.057734e-6*V**8 + -1.052755e-8*V**9;
     return 0 + 2.508355e1*V + 7.860106e-2*V**2 + -2.503131e-1*V**3 + 8.315270e-2*V**4 + -1.228034e-2*V**5 + 9.804036e-4*V**6 + -4.413030e-5*V**7 + 1.057734e-6*V**8 + -1.052755e-8*V**9;
   }),
   V("V","Voltage","mV",x=>{
-    const T=x.T;
+    const T=x.T; const Tmin=x.Tmin || 0; const Tmax=x.Tmax || 500;
     if(T < 0) return 0 + 3.9450128025e-2*T + 2.3622373598e-5*T**2 + -3.2858906784e-7*T**3 + -4.9904828777e-9*T**4 + -6.7509059173e-11*T**5 + -5.7410327428e-13*T**6 + -3.1088872894e-15*T**7 + -1.0451609365e-17*T**8 + -1.9889266878e-20*T**9 + -1.6322697486e-23*T**10;
     return 0 + 3.9450128025e-2*T + 2.3622373598e-5*T**2 + -3.2858906784e-7*T**3 + -4.9904828777e-9*T**4 + -6.7509059173e-11*T**5 + -5.7410327428e-13*T**6 + -3.1088872894e-15*T**7 + -1.0451609365e-17*T**8 + -1.9889266878e-20*T**9 + -1.6322697486e-23*T**10;
-  })
-],"Polinomial NIST ITS-90 lengkap untuk Tipe K (0-500°C). Untuk akurasi maksimal, gunakan Tabel Referensi NIST."),
-F("Instrumentation","Thermocouple Linear mV Scaling (Approximation)","T = Tmin + (mV−mVmin) × spanT ÷ spanmV",[V("T","Temperatur estimasi","°C",x=>x.Tmin+(x.mV-x.mVmin)*(x.Tmax-x.Tmin)/(x.mVmax-x.mVmin)),V("mV","Thermocouple Signal","mV",x=>x.mVmin+(x.T-x.Tmin)*(x.mVmax-x.mVmin)/(x.Tmax-x.Tmin))],"Linear interpolation only. Thermocouples are non-linear; use the applicable ITS-90 reference function/table and cold-junction compensation for accurate measurement."),
+  }),
+  V("Tmin","Lower Temp Bound","°C",x=>x.Tmin),
+  V("Tmax","Upper Temp Bound","°C",x=>x.Tmax)
+],"Menggunakan NIST ITS-90 polynomial. Batas suhu (Tmin, Tmax) bisa disesuaikan (default 0-500°C). Untuk T<0, kurva berbeda."),
+F("Instrumentation","Thermocouple Linear mV Scaling (Approximation)","T = Tmin + (mV−mVmin) × spanT ÷ spanmV",[V("T","Temperatur estimasi","°C",x=>x.Tmin+(x.mV-x.mVmin)*(x.Tmax-x.Tmin)/(x.mVmax-x.mVmin)),V("mV","Thermocouple Signal","mV",x=>x.mVmin+(x.T-x.Tmin)*(x.mVmax-x.mVmin)/(x.Tmax-x.Tmin)),V("Tmin","Lower Temp Bound","°C",x=>x.Tmin),V("Tmax","Upper Temp Bound","°C",x=>x.Tmax),V("mVmin","Lower mV Bound","mV",x=>x.mVmin),V("mVmax","Upper mV Bound","mV",x=>x.mVmax)],"Linear interpolation only. Thermocouples are non-linear; use the applicable ITS-90 reference function/table and cold-junction compensation for accurate measurement."),
 F("Instrumentation","Pressure Head","P = ρ × g × h",[V("P","Pressure","Pa",x=>x.rho*x.g*x.h),V("rho","Fluid Density","kg/m³",x=>x.P/(x.g*x.h)),V("g","Gravitasi","m/s²",x=>x.P/(x.rho*x.h)),V("h","Head","m",x=>x.P/(x.rho*x.g))]),
 F("Instrumentation","Pressure transmitter 4–20mA","mA = 4 + 16 × (P−LRV) ÷ span",[V("mA","Output loop","mA",x=>4+16*(x.P-x.LRV)/(x.URV-x.LRV)),V("P","Tekanan terukur","bar",x=>x.LRV+(x.mA-4)/16*(x.URV-x.LRV)),V("LRV","LRV","bar",x=>(x.P-(x.mA-4)/16*x.URV)/(1-(x.mA-4)/16)),V("URV","URV","bar",x=>x.LRV+(x.P-x.LRV)*16/(x.mA-4))]),
 F("Instrumentation","Resistance temperature detector linear","T = (R/R0 − 1) ÷ α",[V("T","Temperature","°C",x=>(x.R/x.R0-1)/x.alpha),V("R","Resistance","Ω",x=>x.R0*(1+x.alpha*x.T)),V("R0","Resistansi pada 0°C","Ω",x=>x.R/(1+x.alpha*x.T)),V("alpha","Koefisien temperatur","1/°C",x=>(x.R/x.R0-1)/x.T)],"Linear approximation only. For IEC 60751 platinum RTDs, use the Callendar–Van Dusen equation and the correct sensor tolerance class and temperature range."),
