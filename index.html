@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb">
+<title>NEXUS | E&I Engineering Suite</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#1769e0;--blueSoft:#eaf2ff;--green:#087f5b;--red:#b42318;--amber:#9a6700;--shadow:0 5px 22px rgba(15,35,70,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:13px 14px}.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand-wrap{display:flex;align-items:center;gap:9px;min-width:0}.brand-mark{width:31px;height:31px;border-radius:9px;background:linear-gradient(145deg,#1459c7,#2791f3);color:#fff;display:grid;place-items:center;font-weight:950;font-size:18px;box-shadow:0 3px 9px #1769e033}.brand-copy{min-width:0}.brand{font-weight:900;font-size:14px;letter-spacing:.65px;white-space:nowrap}.brand span{color:var(--blue);font-weight:800}.brand-sub{font-size:7px;letter-spacing:1px;color:#64748b;font-weight:800;margin-top:1px}.status{display:flex;align-items:center;gap:5px;border:1px solid #cfe9dc;background:#f0fbf5;color:#087f5b;border-radius:20px;padding:4px 8px;font-size:8px;font-weight:900;letter-spacing:.6px;white-space:nowrap}.status-dot{width:6px;height:6px;border-radius:50%;background:#10a66a}.sub{display:none}
+main{max-width:760px;margin:auto;padding:14px 12px 36px}.intro{padding:1px 2px 2px}.intro h1,.intro p{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+h2{font-size:14px;margin:0 0 11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;font-size:11px;color:#475569;font-weight:750;margin:0 0 4px}
+select,input{width:100%;min-height:45px;border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none}
+select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e01a}
+.formula{background:#f7faff;border:1px dashed #bfd3f5;border-radius:10px;padding:10px;margin:10px 0;font-size:12px;color:#1e3a5f;overflow-wrap:anywhere}.formula b{display:block;color:#174ea6;font-size:10px;letter-spacing:.5px;text-transform:uppercase}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+button{border:0;border-radius:10px;min-height:45px;padding:10px;font:750 13px system-ui;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:var(--blueSoft);color:#1452a3}.danger{background:#fff1f0;color:var(--red)}
+.result{display:none;background:#effcf6;border:1px solid #b7ead7;border-radius:12px;padding:12px;margin-top:12px}.result .cap{font-size:10px;color:var(--green);font-weight:850;text-transform:uppercase}.result .val{font-size:24px;font-weight:900;color:#075c45;overflow-wrap:anywhere}.result .detail{font-size:11px;color:#315c50;white-space:pre-wrap;overflow-wrap:anywhere}
+.error{display:none;color:var(--red);font-size:12px;margin-top:8px}.hint,.note{font-size:11px;color:var(--muted);margin-top:8px}.warn{background:#fff8e6;border:1px solid #f1d58a;color:#704d00;border-radius:10px;padding:10px;font-size:11px;margin-top:10px}
+.stats{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0}.chip{font-size:9px;padding:3px 7px;border-radius:20px;background:#eef2f7;color:#475569;font-weight:750;letter-spacing:.2px}
+.history-item{border-top:1px solid var(--line);padding:9px 0;font-size:11px}.history-item b{display:block;font-size:12px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:12px}
+@media(max-width:360px){main{padding:10px 8px 28px}.panel{padding:11px}.grid,.inputs{grid-template-columns:1fr}.btnrow{grid-template-columns:1fr}.intro h1{font-size:19px}}
+
+/* MOBILE SINGLE-SCREEN LAYOUT */
+html,body{height:100%;height:100dvh;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{position:relative;flex:0 0 auto;padding:7px 11px}
+.brand{font-size:13px}.brand-sub{font-size:6px}.brand-mark{width:29px;height:29px}
+main{width:100%;max-width:600px;flex:1 1 auto;min-height:0;height:calc(100dvh - 42px);overflow:hidden;padding:6px 8px 7px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px}
+.intro{padding:1px 2px 2px;min-height:0}.intro h1{font-size:16px;margin:0 0 1px}.intro p{font-size:10px;line-height:1.2}.stats{margin:3px 0 0;gap:4px}.chip{font-size:9px;padding:2px 6px}
+.panel{min-height:0;margin:0;padding:9px 10px;border-radius:12px;box-shadow:0 2px 8px rgba(15,35,70,.035);overflow:hidden}
+h2{font-size:10px;letter-spacing:.65px;font-weight:850;color:#334155;margin:0 0 6px}
+.grid{gap:6px}label{font-size:9px;margin-bottom:2px}
+select,input{min-height:34px;height:34px;padding:4px 7px;border-radius:7px;font-size:14px}
+.formula{padding:5px 7px;margin:5px 0;font-size:10px;line-height:1.2;border-radius:7px}.formula b{font-size:8px}
+.hint,.note{font-size:9px;line-height:1.2;margin-top:4px}
+.inputs{gap:5px 7px;align-content:start}.inputs .field{min-width:0}
+.btnrow{gap:6px;margin-top:6px}button{min-height:35px;height:35px;padding:5px 7px;font-size:11px;border-radius:8px}
+.result{padding:6px 8px;margin-top:6px;border-radius:8px}.result .cap{font-size:8px}.result .val{font-size:18px;line-height:1.15}.result .detail{font-size:9px;line-height:1.2;max-height:52px;overflow:auto}
+.error{font-size:10px;margin-top:3px}.warn{font-size:9px;line-height:1.2;padding:5px 7px;margin-top:5px;border-radius:7px}
+.panel:nth-of-type(3){padding:7px 9px}.panel:nth-of-type(3) h2{margin-bottom:3px}.panel:nth-of-type(3) .btnrow{margin-top:4px}.panel:nth-of-type(3) #history{display:none}
+.footer{display:none}
+@media(max-height:720px){main{gap:4px;padding-top:3px;padding-bottom:3px}.intro p{display:none}.stats{margin-top:2px}.panel{padding:6px 8px}.formula{margin:4px 0}.warn{margin-top:3px}.result{margin-top:4px}}
+@media(max-height:620px){.brand{font-size:11px}.brand-sub{display:none}.brand-mark{width:25px;height:25px}.status{font-size:7px}.sub{display:none}.intro h1{font-size:14px}.stats{display:none}.panel{padding:5px 7px}.inputs{gap:3px 6px}select,input{height:30px;min-height:30px;font-size:13px}.result .detail{max-height:34px}.warn{font-size:8px}}
+@media(max-width:350px){main{padding-left:5px;padding-right:5px}.panel{padding-left:6px;padding-right:6px}.inputs{gap:4px}.formula{font-size:9px}}
+@media print{html,body{height:auto;overflow:visible;display:block}main{display:block;height:auto;overflow:visible;max-width:none;padding:0}.panel{overflow:visible;margin-bottom:8px;padding:12px}.intro p{display:block}.stats{display:none}.panel:nth-of-type(3) #history{display:none}.footer{display:block}}
+
+@media print{header,.intro{display:none!important}body{background:#fff;color:#111;font-size:12px}header{position:static;border:0;padding:0 0 8px}.head,main{max-width:none;padding:0}.intro{padding:5px 0}.panel{box-shadow:none;border:1px solid #aaa;break-inside:avoid;margin-bottom:8px}.no-print,select,input,button{display:none!important}.result{display:block!important;background:#fff;border:1px solid #888}.result *{color:#111!important}.formula{background:#fff;border:1px solid #aaa;color:#111}.warn{background:#fff;border:1px solid #aaa;color:#111}.print-only{display:block!important}.footer{display:none}}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<header>
+<div class="head">
+  <div class="brand-wrap">
+    <div class="brand-mark">N</div>
+    <div class="brand-copy">
+      <div class="brand">NEXUS <span>E&amp;I ENGINEERING SUITE</span></div>
+      <div class="brand-sub">ELECTRICAL&nbsp; / &nbsp;INSTRUMENTATION&nbsp; / &nbsp;AUTOMATION</div>
+    </div>
+  </div>
+  <div class="status"><span class="status-dot"></span> OFFLINE</div>
+</div>
+</header>
+<main>
+<div class="intro"><div class="stats"><span class="chip" id="formulaCount">0 calculators</span></div></div>
+<section class="panel">
+<h2>CALCULATION SELECTOR</h2>
+<div class="grid">
+<div class="field"><label>Category</label><select id="category"></select></div>
+<div class="field"><label>Calculation</label><select id="calc"></select></div>
+</div>
+<div class="formula"><b>Governing equation</b><span id="baseFormula">-</span></div>
+<div class="field"><label>Variable to solve</label><select id="target"></select></div>
+<div class="hint" id="targetHint"></div>
+</section>
+<section class="panel">
+<h2>INPUT PARAMETERS &amp; RESULT</h2>
+<div class="inputs" id="inputFields"></div>
+<div class="btnrow no-print"><button class="primary" id="calculate">CALCULATE</button><button class="secondary" id="reset">RESET INPUTS</button></div>
+<div class="error" id="error"></div>
+<div class="result" id="result"><div class="cap">CALCULATION RESULT</div><div class="val" id="resultValue"></div><div class="detail" id="resultDetail"></div></div>
+<div class="warn" id="calcWarning">Check the applicable standard, equipment data and site conditions before using the result.</div>
+</section>
+<section class="panel">
+<h2>REPORT CENTER</h2>
+<div class="btnrow no-print"><button class="primary" id="pdf">EXPORT PDF</button><button class="secondary" id="saveHistory">SAVE HISTORY</button></div>
+<div class="print-only" id="printReport"></div>
+<div id="history" class="note">No saved calculations.</div>
+</section>
+<div class="footer">E&I Engineering Toolbox Pro • Referensi perhitungan awal, bukan pengganti engineering review.</div>
+</main>
+<script>
+const V=(k,label,unit,solve)=>({k,label,unit,solve});
+const F=(cat,name,base,vars,note="Periksa asumsi dan satuan sebelum menggunakan hasil.")=>({cat,name,base,vars,note});
+const formulas=[
+F("Electrical","Ohm's Law","V = I × R",[V("V","Voltage","V",x=>x.I*x.R),V("I","Arus","A",x=>x.V/x.R),V("R","Resistance","Ω",x=>x.V/x.I)]),
+F("Electrical","DC Power","P = V × I",[V("P","Power","W",x=>x.V*x.I),V("V","Voltage","V",x=>x.P/x.I),V("I","Arus","A",x=>x.P/x.V)]),
+F("Electrical","Single-Phase AC Power","P = V × I × PF",[V("P","Active Power","W",x=>x.V*x.I*x.PF),V("V","Voltage","V",x=>x.P/(x.I*x.PF)),V("I","Arus","A",x=>x.P/(x.V*x.PF)),V("PF","Power factor","",x=>x.P/(x.V*x.I))]),
+F("Electrical","Three-Phase AC Power","P = √3 × VLL × I × PF",[V("P","Active Power","W",x=>Math.sqrt(3)*x.VLL*x.I*x.PF),V("VLL","Line-to-Line Voltage","V",x=>x.P/(Math.sqrt(3)*x.I*x.PF)),V("I","Line Current","A",x=>x.P/(Math.sqrt(3)*x.VLL*x.PF)),V("PF","Power factor","",x=>x.P/(Math.sqrt(3)*x.VLL*x.I))]),
+F("Electrical","Single-Phase Apparent Power","S = V × I",[V("S","Apparent Power","VA",x=>x.V*x.I),V("V","Voltage","V",x=>x.S/x.I),V("I","Arus","A",x=>x.S/x.V)]),
+F("Electrical","Three-Phase Apparent Power","S = √3 × VLL × I",[V("S","Apparent Power","VA",x=>Math.sqrt(3)*x.VLL*x.I),V("VLL","Line-to-Line Voltage","V",x=>x.S/(Math.sqrt(3)*x.I)),V("I","Line Current","A",x=>x.S/(Math.sqrt(3)*x.VLL))]),
+F("Electrical","Single-Phase Reactive Power","Q = V × I × sin φ",[V("Q","Daya reaktif","var",x=>x.V*x.I*Math.sin(x.phi*Math.PI/180)),V("V","Voltage","V",x=>x.Q/(x.I*Math.sin(x.phi*Math.PI/180))),V("I","Arus","A",x=>x.Q/(x.V*Math.sin(x.phi*Math.PI/180))),V("phi","Sudut fase","degree",x=>Math.asin(x.Q/(x.V*x.I))*180/Math.PI)]),
+F("Electrical","Electrical Energy","E = P × t",[V("E","Energi","Wh",x=>x.P*x.t),V("P","Power","W",x=>x.E/x.t),V("t","Time","hour",x=>x.E/x.P)]),
+F("Electrical","Capacitor Stored Energy","E = ½ × C × V²",[V("E","Energi tersimpan","J",x=>0.5*x.C*x.V*x.V),V("C","Kapasitansi","F",x=>2*x.E/(x.V*x.V)),V("V","Voltage","V",x=>Math.sqrt(2*x.E/x.C))]),
+F("Electrical","Kapasitor koreksi PF (1 fasa)","Qc = P × (tan φ1 − tan φ2)",[V("Qc","Required Capacitor Reactive Power","var",x=>x.P*(Math.tan(Math.acos(x.PF1))-Math.tan(Math.acos(x.PF2)))),V("P","Active Power","W",x=>x.Qc/(Math.tan(Math.acos(x.PF1))-Math.tan(Math.acos(x.PF2))))],"Use initial and target displacement power factors between 0 and 1. Confirm capacitor voltage, connection, harmonics and switching arrangement before specifying equipment."),
+F("Electrical","Conductor Resistance","R = ρ × L ÷ A",[V("R","Resistance","Ω",x=>x.rho*x.L/x.A),V("rho","Resistivitas","Ω·mm²/m",x=>x.R*x.A/x.L),V("L","Length","m",x=>x.R*x.A/x.rho),V("A","Cross-Sectional Area","mm²",x=>x.rho*x.L/x.R)]),
+F("Electrical","DC / Single-Phase Voltage Drop","ΔV = 2 × L × I × ρ ÷ A",[V("dV","Voltage Drop","V",x=>2*x.L*x.I*x.rho/x.A),V("L","One-Way Length","m",x=>x.dV*x.A/(2*x.I*x.rho)),V("I","Arus","A",x=>x.dV*x.A/(2*x.L*x.rho)),V("rho","Resistivitas","Ω·mm²/m",x=>x.dV*x.A/(2*x.L*x.I)),V("A","Cross-Sectional Area","mm²",x=>2*x.L*x.I*x.rho/x.dV)]),
+F("Electrical","Voltage Drop Percentage","%VD = ΔV ÷ V × 100",[V("pct","Voltage Drop","%",x=>x.dV/x.V*100),V("dV","Voltage Drop","V",x=>x.pct/100*x.V),V("V","Nominal Voltage","V",x=>x.dV*100/x.pct)]),
+F("Electrical","Frequency and Period","T = 1 ÷ f",[V("T","Period","s",x=>1/x.f),V("f","Frekuensi","Hz",x=>1/x.T)]),
+F("Electrical","Series R-L-C Impedance","Z = √(R² + (XL − XC)²)",[V("Z","Impedance","Ω",x=>Math.sqrt(x.R*x.R+(x.XL-x.XC)**2)),V("R","Resistance","Ω",x=>Math.sqrt(x.Z*x.Z-(x.XL-x.XC)**2)),V("XL","Reaktansi induktif","Ω",x=>x.XC+Math.sqrt(x.Z*x.Z-x.R*x.R)),V("XC","Reaktansi kapasitif","Ω",x=>x.XL-Math.sqrt(x.Z*x.Z-x.R*x.R))]),
+F("Motors & Generators","Three-Phase Motor Current","I = Pout × 1000 ÷ (√3 × V × η × PF)",[V("I","Motor Current","A",x=>x.Pout*1000/(Math.sqrt(3)*x.V*x.eta*x.PF)),V("Pout","Motor Output Power","kW",x=>Math.sqrt(3)*x.V*x.I*x.eta*x.PF/1000),V("V","Tegangan line","V",x=>x.Pout*1000/(Math.sqrt(3)*x.I*x.eta*x.PF)),V("eta","Efficiency","0–1",x=>x.Pout*1000/(Math.sqrt(3)*x.V*x.I*x.PF)),V("PF","Power factor","",x=>x.Pout*1000/(Math.sqrt(3)*x.V*x.I*x.eta))]),
+F("Motors & Generators","Motor Torque","T = 9550 × P ÷ n",[V("T","Torsi","Nm",x=>9550*x.P/x.n),V("P","Daya mekanik","kW",x=>x.T*x.n/9550),V("n","Velocity","rpm",x=>9550*x.P/x.T)]),
+F("Motors & Generators","Synchronous Speed","Ns = 120 × f ÷ pole",[V("Ns","Synchronous Speed","rpm",x=>120*x.f/x.pole),V("f","Frekuensi","Hz",x=>x.Ns*x.pole/120),V("pole","Number of Poles","",x=>120*x.f/x.Ns)]),
+F("Motors & Generators","Induction Motor Slip","s = (Ns − Nr) ÷ Ns × 100%",[V("s","Slip","%",x=>(x.Ns-x.Nr)/x.Ns*100),V("Ns","Synchronous Speed","rpm",x=>x.Nr/(1-x.s/100)),V("Nr","Rotor Speed","rpm",x=>x.Ns*(1-x.s/100))]),
+F("Motors & Generators","Rotational Mechanical Power","P = 2π × n × T ÷ 60",[V("P","Power","W",x=>2*Math.PI*x.n*x.T/60),V("n","Velocity","rpm",x=>x.P*60/(2*Math.PI*x.T)),V("T","Torsi","Nm",x=>x.P*60/(2*Math.PI*x.n))]),
+F("Motors & Generators","Motor Efficiency","η = Pout ÷ Pin × 100%",[V("eta","Efficiency","%",x=>x.Pout/x.Pin*100),V("Pout","Output Power","W",x=>x.eta/100*x.Pin),V("Pin","Input Power","W",x=>x.Pout*100/x.eta)]),
+F("Cable Engineering","Three-Phase Resistive Voltage Drop","ΔV = √3 × I × L × ρ ÷ A",[V("dV","Voltage Drop","V",x=>Math.sqrt(3)*x.I*x.L*x.rho/x.A),V("I","Arus","A",x=>x.dV*x.A/(Math.sqrt(3)*x.L*x.rho)),V("L","Panjang kabel","m",x=>x.dV*x.A/(Math.sqrt(3)*x.I*x.rho)),V("rho","Resistivitas","Ω·mm²/m",x=>x.dV*x.A/(Math.sqrt(3)*x.I*x.L)),V("A","Cross-Sectional Area","mm²",x=>Math.sqrt(3)*x.I*x.L*x.rho/x.dV)]),
+F("Cable Engineering","Cable Resistance vs Temperature","R2 = R1 × [1 + α(T2 − T1)]",[V("R2","Resistansi akhir","Ω",x=>x.R1*(1+x.alpha*(x.T2-x.T1))),V("R1","Resistansi awal","Ω",x=>x.R2/(1+x.alpha*(x.T2-x.T1))),V("alpha","Koefisien temperatur","1/°C",x=>(x.R2/x.R1-1)/(x.T2-x.T1)),V("T2","Temperatur akhir","°C",x=>x.T1+(x.R2/x.R1-1)/x.alpha)]),
+F("Cable Engineering","Conductor Area from Resistance","A = ρ × L ÷ R",[V("A","Cross-Sectional Area","mm²",x=>x.rho*x.L/x.R),V("rho","Resistivitas","Ω·mm²/m",x=>x.R*x.A/x.L),V("L","Length","m",x=>x.R*x.A/x.rho),V("R","Resistance","Ω",x=>x.rho*x.L/x.A)]),
+F("Instrumentation","4–20 mA to Process Value Scaling","PV = LRV + (mA−4) ÷ 16 × span",[V("PV","Process value","EU",x=>x.LRV+(x.mA-4)/16*(x.URV-x.LRV)),V("mA","Loop Current","mA",x=>4+(x.PV-x.LRV)/(x.URV-x.LRV)*16),V("LRV","Lower Range Value","EU",x=>(x.PV-(x.mA-4)/16*x.URV)/(1-(x.mA-4)/16)),V("URV","Upper Range Value","EU",x=>x.LRV+(x.PV-x.LRV)*16/(x.mA-4))]),
+F("Instrumentation","4–20 mA Signal Percentage","% = (mA − 4) ÷ 16 × 100",[V("pct","Percentage","%",x=>(x.mA-4)/16*100),V("mA","Loop Current","mA",x=>4+x.pct/100*16)]),
+F("Instrumentation","0–10 V to Process Value Scaling","PV = LRV + V ÷ 10 × span",[V("PV","Process value","EU",x=>x.LRV+x.V/10*(x.URV-x.LRV)),V("V","Voltage Signal","V",x=>(x.PV-x.LRV)/(x.URV-x.LRV)*10),V("LRV","Lower Range Value","EU",x=>(x.PV-x.V/10*x.URV)/(1-x.V/10)),V("URV","Upper Range Value","EU",x=>x.LRV+(x.PV-x.LRV)*10/x.V)]),
+F("Instrumentation","PT100 RTD Linear Approximation (Not CVD)","R = R0 × (1 + α × T)",[V("R","RTD Resistance","Ω",x=>x.R0*(1+x.alpha*x.T)),V("T","Temperature","°C",x=>(x.R/x.R0-1)/x.alpha),V("R0","Resistansi 0°C","Ω",x=>x.R/(1+x.alpha*x.T)),V("alpha","Alpha Coefficient","1/°C",x=>(x.R/x.R0-1)/x.T)]),
+F("Instrumentation","Thermocouple Linear mV Scaling (Approximation)","T = Tmin + (mV−mVmin) × spanT ÷ spanmV",[V("T","Temperatur estimasi","°C",x=>x.Tmin+(x.mV-x.mVmin)*(x.Tmax-x.Tmin)/(x.mVmax-x.mVmin)),V("mV","Thermocouple Signal","mV",x=>x.mVmin+(x.T-x.Tmin)*(x.mVmax-x.mVmin)/(x.Tmax-x.Tmin))],"Linear interpolation only. Thermocouples are non-linear; use the applicable ITS-90 reference function/table and cold-junction compensation for accurate measurement."),
+F("Instrumentation","Pressure Head","P = ρ × g × h",[V("P","Pressure","Pa",x=>x.rho*x.g*x.h),V("rho","Fluid Density","kg/m³",x=>x.P/(x.g*x.h)),V("g","Gravitasi","m/s²",x=>x.P/(x.rho*x.h)),V("h","Head","m",x=>x.P/(x.rho*x.g))]),
+F("Process","Volumetric Flow Rate","Q = A × v",[V("Q","Flow Rate","m³/s",x=>x.A*x.v),V("A","Cross-Sectional Area","m²",x=>x.Q/x.v),V("v","Kecepatan fluida","m/s",x=>x.Q/x.A)]),
+F("Process","Luas penampang pipa","A = π × D² ÷ 4",[V("A","Cross-Sectional Area","m²",x=>Math.PI*x.D*x.D/4),V("D","Diameter dalam","m",x=>Math.sqrt(4*x.A/Math.PI))]),
+F("Process","Vertical Cylindrical Tank Volume","V = π × D² ÷ 4 × H",[V("V","Volume","m³",x=>Math.PI*x.D*x.D/4*x.H),V("D","Diameter","m",x=>Math.sqrt(4*x.V/(Math.PI*x.H))),V("H","Liquid Height","m",x=>4*x.V/(Math.PI*x.D*x.D))]),
+F("Process","Tank Filling Time","t = V ÷ Q",[V("t","Time","s",x=>x.V/x.Q),V("V","Volume","m³",x=>x.t*x.Q),V("Q","Flow Rate","m³/s",x=>x.V/x.t)]),
+F("Process","Pipe Flow Velocity","v = Q ÷ A",[V("v","Velocity","m/s",x=>x.Q/x.A),V("Q","Flow Rate","m³/s",x=>x.v*x.A),V("A","Cross-Sectional Area","m²",x=>x.Q/x.v)]),
+F("Process","Reynolds Number","Re = ρ × v × D ÷ μ",[V("Re","Reynolds number","",x=>x.rho*x.v*x.D/x.mu),V("rho","Densitas","kg/m³",x=>x.Re*x.mu/(x.v*x.D)),V("v","Velocity","m/s",x=>x.Re*x.mu/(x.rho*x.D)),V("D","Diameter","m",x=>x.Re*x.mu/(x.rho*x.v)),V("mu","Dynamic Viscosity","Pa·s",x=>x.rho*x.v*x.D/x.Re)]),
+F("Process","Hydrostatic Pressure","P = ρ × g × h",[V("P","Pressure","Pa",x=>x.rho*x.g*x.h),V("rho","Densitas","kg/m³",x=>x.P/(x.g*x.h)),V("h","Ketinggian","m",x=>x.P/(x.rho*x.g))]),
+F("Protection","Arus hubung singkat 3 fasa sederhana","Isc = VLL ÷ (√3 × Z) * 1000 jika Z dalam mΩ",[V("Isc","Arus hubung singkat","A",x=>x.VLL/(Math.sqrt(3)*x.Z/1000)),V("VLL","Line-to-Line Voltage","V",x=>x.Isc*Math.sqrt(3)*x.Z/1000),V("Z","Impedansi ekuivalen","mΩ",x=>x.VLL/(Math.sqrt(3)*x.Isc)*1000)],"Estimasi sederhana berdasarkan impedansi ekuivalen. Perhitungan IEC 60909 memerlukan data sumber, trafo, kabel, rasio X/R, faktor tegangan, dan konfigurasi jaringan."),
+F("Protection","Arus nominal trafo 3 fasa","I = kVA × 1000 ÷ (√3 × VLL)",[V("I","Arus nominal","A",x=>x.kVA*1000/(Math.sqrt(3)*x.VLL)),V("kVA","Rating trafo","kVA",x=>Math.sqrt(3)*x.VLL*x.I/1000),V("VLL","Tegangan line","V",x=>x.kVA*1000/(Math.sqrt(3)*x.I))]),
+F("Protection","Impedansi trafo dari %Z","Isc ≈ In × 100 ÷ %Z",[V("Isc","Arus gangguan estimasi","A",x=>x.In*100/x.Zpct),V("In","Arus nominal","A",x=>x.Isc*x.Zpct/100),V("Zpct","Impedansi trafo","%",x=>x.In*100/x.Isc)],"Estimasi di terminal trafo, mengabaikan impedansi upstream dan downstream."),
+F("Protection","Arus nominal 1 fasa","I = P ÷ (V × PF)",[V("I","Arus","A",x=>x.P/(x.V*x.PF)),V("P","Active Power","W",x=>x.I*x.V*x.PF),V("V","Voltage","V",x=>x.P/(x.I*x.PF)),V("PF","Power factor","",x=>x.P/(x.I*x.V))]),
+F("Control Valves","Liquid valve Cv (US gpm)","Cv = Q × √(SG ÷ ΔP)",[V("Cv","Valve Coefficient","Cv",x=>x.Q*Math.sqrt(x.SG/x.dP)),V("Q","Flow Rate","US gpm",x=>x.Cv/Math.sqrt(x.SG/x.dP)),V("SG","Specific gravity","",x=>(x.Cv/x.Q)**2*x.dP),V("dP","Pressure drop","psi",x=>x.SG*(x.Q/x.Cv)**2)],"Persamaan dasar cairan non-flashing. Gas, steam, choked flow, viscosity correction, cavitation, dan flashing membutuhkan metode sizing khusus (mis. IEC 60534)."),
+F("Control Valves","Liquid flow dari Cv","Q = Cv × √(ΔP ÷ SG)",[V("Q","Flow Rate","US gpm",x=>x.Cv*Math.sqrt(x.dP/x.SG)),V("Cv","Valve Coefficient","Cv",x=>x.Q/Math.sqrt(x.dP/x.SG)),V("dP","Pressure drop","psi",x=>x.SG*(x.Q/x.Cv)**2),V("SG","Specific gravity","",x=>x.Cv*x.Cv*x.dP/(x.Q*x.Q))],"Persamaan dasar liquid non-flashing; bukan sizing universal untuk semua kondisi."),
+F("PLC & Modbus","Scaling raw analog ke engineering unit","EU = LRV + (Raw−Rawmin) ÷ (Rawmax−Rawmin) × span",[V("EU","Engineering value","EU",x=>x.LRV+(x.raw-x.rawMin)/(x.rawMax-x.rawMin)*(x.URV-x.LRV)),V("raw","Raw PLC","count",x=>x.rawMin+(x.EU-x.LRV)/(x.URV-x.LRV)*(x.rawMax-x.rawMin)),V("LRV","Lower range","EU",x=>(x.EU-(x.raw-x.rawMin)/(x.rawMax-x.rawMin)*x.URV)/(1-(x.raw-x.rawMin)/(x.rawMax-x.rawMin))),V("URV","Upper range","EU",x=>x.LRV+(x.EU-x.LRV)*(x.rawMax-x.rawMin)/(x.raw-x.rawMin))]),
+F("PLC & Modbus","Konversi signed 16-bit","Signed = Raw jika <32768, selain itu Raw−65536",[V("signed","Nilai signed","",x=>x.raw>32767?x.raw-65536:x.raw),V("raw","Nilai raw unsigned","",x=>x.signed<0?x.signed+65536:x.signed)]),
+F("PLC & Modbus","Konversi 16-bit word ke 2 byte","High = floor(word ÷ 256), Low = word mod 256",[V("word","Word 16-bit","",x=>x.high*256+x.low),V("high","High byte","",x=>Math.floor(x.word/256)),V("low","Low byte","",x=>x.word%256)]),
+F("Unit Conversion","Celsius ke Fahrenheit","°F = (°C × 9/5) + 32",[V("F","Fahrenheit","°F",x=>x.C*9/5+32),V("C","Celsius","°C",x=>(x.F-32)*5/9)]),
+F("Unit Conversion","Bar ke kPa","kPa = bar × 100",[V("kPa","Pressure","kPa",x=>x.bar*100),V("bar","Pressure","bar",x=>x.kPa/100)]),
+F("Unit Conversion","kW ke HP mekanik","HP = kW × 1.34102",[V("HP","Horsepower","hp",x=>x.kW*1.34102),V("kW","Kilowatt","kW",x=>x.HP/1.34102)]),
+F("Unit Conversion","m³/h ke L/min","L/min = m³/h × 1000 ÷ 60",[V("Lmin","Flow Rate","L/min",x=>x.m3h*1000/60),V("m3h","Flow Rate","m³/h",x=>x.Lmin*60/1000)]),
+F("Unit Conversion","mm² ke AWG (referensi ukuran standar)","Konversi AWG tidak linear; gunakan tabel ukuran kabel",[
+ V("mm2","Cross-Sectional Area","mm²",x=>{const t=[[0.5,20],[0.75,18],[1,17],[1.5,15],[2.5,13],[4,11],[6,9],[10,7],[16,5],[25,3],[35,2],[50,0],[70,-2],[95,-3],[120,-4],[150,-5],[185,-6],[240,-8]];return t.reduce((a,b)=>Math.abs(b[0]-x.mm2)<Math.abs(a[0]-x.mm2)?b:a)[1]}),
+ V("awg","AWG terdekat","AWG",x=>{const t=[[0.5,20],[0.75,18],[1,17],[1.5,15],[2.5,13],[4,11],[6,9],[10,7],[16,5],[25,3],[35,2],[50,0],[70,-2],[95,-3],[120,-4],[150,-5],[185,-6],[240,-8]];return t.reduce((a,b)=>Math.abs(b[1]-x.awg)<Math.abs(a[1]-x.awg)?b:a)[0]})
+],"Pemetaan AWG–mm² hanya pendekatan ukuran terdekat. Verifikasi standar dan luas konduktor aktual."),
+F("Electrical","Arus dari kerapatan arus","I = J × A",[V("I","Arus","A",x=>x.J*x.A),V("J","Kerapatan arus","A/mm²",x=>x.I/x.A),V("A","Luas konduktor","mm²",x=>x.I/x.J)]),
+F("Electrical","Reaktansi induktif","XL = 2π × f × L",[V("XL","Reaktansi induktif","Ω",x=>2*Math.PI*x.f*x.L),V("f","Frekuensi","Hz",x=>x.XL/(2*Math.PI*x.L)),V("L","Induktansi","H",x=>x.XL/(2*Math.PI*x.f))]),
+F("Electrical","Reaktansi kapasitif","XC = 1 ÷ (2π × f × C)",[V("XC","Reaktansi kapasitif","Ω",x=>1/(2*Math.PI*x.f*x.C)),V("f","Frekuensi","Hz",x=>1/(2*Math.PI*x.XC*x.C)),V("C","Kapasitansi","F",x=>1/(2*Math.PI*x.f*x.XC))]),
+F("Electrical","Energi kapasitor bank","Q = 2π × f × C × V²",[V("Q","Daya reaktif","var",x=>2*Math.PI*x.f*x.C*x.V*x.V),V("C","Kapasitansi ekuivalen","F",x=>x.Q/(2*Math.PI*x.f*x.V*x.V)),V("V","Tegangan RMS","V",x=>Math.sqrt(x.Q/(2*Math.PI*x.f*x.C))),V("f","Frekuensi","Hz",x=>x.Q/(2*Math.PI*x.C*x.V*x.V))]),
+F("Electrical","Power factor dari sudut fase","PF = cos φ",[V("PF","Power factor","",x=>Math.cos(x.phi*Math.PI/180)),V("phi","Sudut fase","degree",x=>Math.acos(x.PF)*180/Math.PI)]),
+F("Electrical","Impedansi dari tegangan dan arus","Z = V ÷ I",[V("Z","Impedance","Ω",x=>x.V/x.I),V("V","Voltage","V",x=>x.Z*x.I),V("I","Arus","A",x=>x.V/x.Z)]),
+F("Motors & Generators","Arus starting motor perkiraan","Istart = Isc_factor × IFLA",[V("Istart","Arus starting","A",x=>x.factor*x.IFLA),V("factor","Faktor starting","x FLA",x=>x.Istart/x.IFLA),V("IFLA","Arus beban penuh","A",x=>x.Istart/x.factor)],"Gunakan data locked-rotor/nameplate dan metode starting aktual. Faktor bukan angka universal."),
+F("Motors & Generators","Daya input motor dari output","Pin = Pout ÷ η",[V("Pin","Input Power","kW",x=>x.Pout/(x.eta/100)),V("Pout","Output Power","kW",x=>x.Pin*x.eta/100),V("eta","Efficiency","%",x=>x.Pout/x.Pin*100)]),
+F("Motors & Generators","Daya pompa hidrolik","P = ρ × g × Q × H ÷ η",[V("P","Daya input pompa","W",x=>x.rho*x.g*x.Q*x.H/x.eta),V("rho","Densitas","kg/m³",x=>x.P*x.eta/(x.g*x.Q*x.H)),V("Q","Flow Rate","m³/s",x=>x.P*x.eta/(x.rho*x.g*x.H)),V("H","Head total","m",x=>x.P*x.eta/(x.rho*x.g*x.Q)),V("eta","Efisiensi (0–1)","",x=>x.rho*x.g*x.Q*x.H/x.P)],"Pastikan efisiensi dimasukkan sebagai rasio 0–1 dan gunakan total dynamic head."),
+F("Cable Engineering","Luas penampang dari resistansi dan drop","A = ρ × L × I × K ÷ ΔV",[V("A","Cross-Sectional Area","mm²",x=>x.rho*x.L*x.I*x.K/x.dV),V("rho","Resistivitas","Ω·mm²/m",x=>x.A*x.dV/(x.L*x.I*x.K)),V("L","One-Way Length","m",x=>x.A*x.dV/(x.rho*x.I*x.K)),V("I","Arus","A",x=>x.A*x.dV/(x.rho*x.L*x.K)),V("dV","Voltage Drop","V",x=>x.rho*x.L*x.I*x.K/x.A)],"K = 2 untuk DC/1 fasa dua konduktor, atau sekitar √3 untuk 3 fasa resistif. Pilih K sesuai sistem."),
+F("Cable Engineering","Koreksi ampacity beberapa faktor","Iz_corrected = Itable × k1 × k2 × k3",[V("Iz","Ampacity terkoreksi","A",x=>x.Itable*x.k1*x.k2*x.k3),V("Itable","Ampacity tabel","A",x=>x.Iz/(x.k1*x.k2*x.k3)),V("k1","Faktor suhu","",x=>x.Iz/(x.Itable*x.k2*x.k3)),V("k2","Faktor grouping","",x=>x.Iz/(x.Itable*x.k1*x.k3)),V("k3","Faktor instalasi","",x=>x.Iz/(x.Itable*x.k1*x.k2))],"Masukkan faktor koreksi sesuai tabel standar dan kondisi instalasi. Ini bukan penentuan ampacity otomatis."),
+F("Cable Engineering","Resistansi loop kabel","Rloop = 2 × ρ × L ÷ A",[V("Rloop","Resistansi loop","Ω",x=>2*x.rho*x.L/x.A),V("rho","Resistivitas","Ω·mm²/m",x=>x.Rloop*x.A/(2*x.L)),V("L","One-Way Length","m",x=>x.Rloop*x.A/(2*x.rho)),V("A","Cross-Sectional Area","mm²",x=>2*x.rho*x.L/x.Rloop)]),
+F("Instrumentation","Pressure transmitter 4–20mA","mA = 4 + 16 × (P−LRV) ÷ span",[V("mA","Output loop","mA",x=>4+16*(x.P-x.LRV)/(x.URV-x.LRV)),V("P","Tekanan terukur","bar",x=>x.LRV+(x.mA-4)/16*(x.URV-x.LRV)),V("LRV","LRV","bar",x=>(x.P-(x.mA-4)/16*x.URV)/(1-(x.mA-4)/16)),V("URV","URV","bar",x=>x.LRV+(x.P-x.LRV)*16/(x.mA-4))]),
+F("Instrumentation","Resistance temperature detector linear","T = (R/R0 − 1) ÷ α",[V("T","Temperature","°C",x=>(x.R/x.R0-1)/x.alpha),V("R","Resistance","Ω",x=>x.R0*(1+x.alpha*x.T)),V("R0","Resistansi pada 0°C","Ω",x=>x.R/(1+x.alpha*x.T)),V("alpha","Koefisien temperatur","1/°C",x=>(x.R/x.R0-1)/x.T)],"Linear approximation only. For IEC 60751 platinum RTDs, use the Callendar–Van Dusen equation and the correct sensor tolerance class and temperature range."),
+F("Instrumentation","Level dari tekanan hidrostatik","h = P ÷ (ρ × g)",[V("h","Level cairan","m",x=>x.P/(x.rho*x.g)),V("P","Hydrostatic Pressure","Pa",x=>x.rho*x.g*x.h),V("rho","Densitas","kg/m³",x=>x.P/(x.g*x.h)),V("g","Gravitasi","m/s²",x=>x.P/(x.rho*x.h))]),
+F("Process","Mass Flow Rate","ṁ = ρ × Q",[V("mdot","Mass Flow","kg/s",x=>x.rho*x.Q),V("rho","Densitas","kg/m³",x=>x.mdot/x.Q),V("Q","Volumetric Flow","m³/s",x=>x.mdot/x.rho)]),
+F("Process","Rectangular Tank Volume","V = L × W × H",[V("V","Volume","m³",x=>x.L*x.W*x.H),V("L","Length","m",x=>x.V/(x.W*x.H)),V("W","Lebar","m",x=>x.V/(x.L*x.H)),V("H","Tinggi","m",x=>x.V/(x.L*x.W))]),
+F("Process","Differential Pressure from Head","ΔP = ρ × g × Δh",[V("dP","Differential pressure","Pa",x=>x.rho*x.g*x.dh),V("rho","Densitas","kg/m³",x=>x.dP/(x.g*x.dh)),V("dh","Perbedaan level","m",x=>x.dP/(x.rho*x.g))]),
+F("Protection","Three-Phase Generator Rated Current","I = kVA × 1000 ÷ (√3 × V)",[V("I","Arus nominal","A",x=>x.kVA*1000/(Math.sqrt(3)*x.V)),V("kVA","Generator Rating","kVA",x=>Math.sqrt(3)*x.V*x.I/1000),V("V","Tegangan line","V",x=>x.kVA*1000/(Math.sqrt(3)*x.I))]),
+F("Protection","Fault Current from Short-Circuit Level (Input Study Data)","Isc = Ssc × 1.000.000 ÷ (√3 × V)",[V("Isc","Arus hubung singkat","A",x=>x.Ssc*1000000/(Math.sqrt(3)*x.V)),V("Ssc","Short-Circuit Level","MVA",x=>Math.sqrt(3)*x.V*x.Isc/1000000),V("V","Tegangan line","V",x=>x.Ssc*1000000/(Math.sqrt(3)*x.Isc))],"Uses a supplied three-phase short-circuit level at the same bus and voltage. This is a conversion, not an IEC 60909 fault calculation or a protection coordination study."),
+F("Control Valves","Gas Valve Flow (Simplified — Not IEC 60534 Sizing)","Q = 1360 × Cv × P1 × Y × √(x ÷ (Gg × T))",[V("Q","Flow Rate","scfh",x=>1360*x.Cv*x.P1*x.Y*Math.sqrt(x.x/(x.Gg*x.T))),V("Cv","Valve Coefficient","Cv",x=>x.Q/(1360*x.P1*x.Y*Math.sqrt(x.x/(x.Gg*x.T))))],"Simplified screening estimate only; NOT an IEC 60534 sizing calculation. Final valve sizing requires the applicable IEC 60534 equations, valve factors, gas properties, pressure/temperature units and installed piping corrections."),
+
+F("Electrical","Single-Phase Current from Active Power","I = P ÷ (V × PF × η)",[V("I","Line Current","A",x=>x.P/(x.V*x.PF*x.eta)),V("P","Active Power","W",x=>x.V*x.I*x.PF*x.eta),V("V","Voltage","V",x=>x.P/(x.I*x.PF*x.eta)),V("PF","Power factor","",x=>x.P/(x.V*x.I*x.eta)),V("eta","Efisiensi (0–1)","",x=>x.P/(x.V*x.I*x.PF))],"Gunakan daya input/output secara konsisten. η dimasukkan sebagai rasio 0–1."),
+F("Electrical","Three-Phase Current from Active Power","I = P ÷ (√3 × VLL × PF × η)",[V("I","Line Current","A",x=>x.P/(Math.sqrt(3)*x.VLL*x.PF*x.eta)),V("P","Active Power","W",x=>Math.sqrt(3)*x.VLL*x.I*x.PF*x.eta),V("VLL","Line-to-Line Voltage","V",x=>x.P/(Math.sqrt(3)*x.I*x.PF*x.eta)),V("PF","Power factor","",x=>x.P/(Math.sqrt(3)*x.VLL*x.I*x.eta)),V("eta","Efisiensi (0–1)","",x=>x.P/(Math.sqrt(3)*x.VLL*x.I*x.PF))],"Pastikan P adalah daya listrik yang sesuai dengan efisiensi yang digunakan. η dimasukkan sebagai rasio 0–1."),
+F("Electrical","Electrical Energy","E = P × t",[V("E","Energi","kWh",x=>x.P*x.t),V("P","Power","kW",x=>x.E/x.t),V("t","Time","h",x=>x.E/x.P)]),
+F("Electrical","Series Resistors","Rtotal = R1 + R2 + R3",[V("Rtotal","Resistansi total","Ω",x=>x.R1+x.R2+x.R3),V("R1","Resistor 1","Ω",x=>x.Rtotal-x.R2-x.R3),V("R2","Resistor 2","Ω",x=>x.Rtotal-x.R1-x.R3),V("R3","Resistor 3","Ω",x=>x.Rtotal-x.R1-x.R2)]),
+F("Electrical","Two-Branch Parallel Resistors","Rtotal = (R1 × R2) ÷ (R1 + R2)",[V("Rtotal","Resistansi total","Ω",x=>x.R1*x.R2/(x.R1+x.R2)),V("R1","Resistor 1","Ω",x=>x.Rtotal*x.R2/(x.R2-x.Rtotal)),V("R2","Resistor 2","Ω",x=>x.Rtotal*x.R1/(x.R1-x.Rtotal))],"Untuk dua resistor paralel positif, Rtotal harus lebih kecil dari masing-masing resistor."),
+F("Motors & Generators","Kecepatan sinkron motor","Ns = 120 × f ÷ jumlah kutub",[V("Ns","Synchronous Speed","rpm",x=>120*x.f/x.poles),V("f","Frekuensi","Hz",x=>x.Ns*x.poles/120),V("poles","Number of Poles","",x=>120*x.f/x.Ns)]),
+F("Motors & Generators","Induction Motor Slip","s = (Ns − Nr) ÷ Ns × 100%",[V("s","Slip","%",x=>(x.Ns-x.Nr)/x.Ns*100),V("Ns","Synchronous Speed","rpm",x=>x.Nr/(1-x.s/100)),V("Nr","Rotor Speed","rpm",x=>x.Ns*(1-x.s/100))],"Rumus untuk motor induksi saat operasi normal; slip dapat berubah terhadap beban."),
+F("Motors & Generators","Torsi dari daya dan kecepatan","T = 9550 × P ÷ n",[V("T","Torsi","Nm",x=>9550*x.P/x.n),V("P","Daya mekanik","kW",x=>x.T*x.n/9550),V("n","Velocity","rpm",x=>9550*x.P/x.T)]),
+F("Instrumentation","Scaling transmitter 0–10 V","PV = LRV + (Vout ÷ 10) × span",[V("PV","Process value","unit",x=>x.LRV+(x.Vout/10)*(x.URV-x.LRV)),V("Vout","Sinyal output","V",x=>10*(x.PV-x.LRV)/(x.URV-x.LRV)),V("LRV","Lower Range Value","unit",x=>(x.PV-(x.Vout/10)*x.URV)/(1-x.Vout/10)),V("URV","Upper Range Value","unit",x=>x.LRV+(x.PV-x.LRV)*10/x.Vout)]),
+F("Instrumentation","Flow dari differential pressure","Q = Qmax × √(DP ÷ DPmax)",[V("Q","Flow aktual","m³/h",x=>x.Qmax*Math.sqrt(x.DP/x.DPmax)),V("Qmax","Flow maksimum","m³/h",x=>x.Q/Math.sqrt(x.DP/x.DPmax)),V("DP","Differential pressure","kPa",x=>x.DPmax*(x.Q/x.Qmax)**2),V("DPmax","DP maksimum","kPa",x=>x.DP/((x.Q/x.Qmax)**2))],"Square-root relationship only. Not a complete ISO 5167 orifice/nozzle/Venturi calculation; discharge coefficient, expansibility, geometry, Reynolds number, installation and uncertainty are not modelled."),
+F("Instrumentation","Scaling raw analog PLC","Raw = Rawmin + (mA−4) ÷ 16 × span raw",[V("Raw","Nilai raw PLC","count",x=>x.Rawmin+(x.mA-4)/16*(x.Rawmax-x.Rawmin)),V("mA","Arus input","mA",x=>4+(x.Raw-x.Rawmin)/ (x.Rawmax-x.Rawmin)*16),V("Rawmin","Raw minimum","count",x=>(x.Raw-(x.mA-4)/16*x.Rawmax)/(1-(x.mA-4)/16)),V("Rawmax","Raw maksimum","count",x=>x.Rawmin+(x.Raw-x.Rawmin)*16/(x.mA-4))],"Enter the exact raw-count limits from the selected PLC analog module configuration. Raw ranges are vendor- and module-specific."),
+F("Process","Kecepatan aliran dalam pipa","v = Q ÷ A",[V("v","Kecepatan aliran","m/s",x=>x.Q/x.A),V("Q","Flow Rate","m³/s",x=>x.v*x.A),V("A","Cross-Sectional Area","m²",x=>x.Q/x.v)]),
+F("Process","Luas penampang pipa","A = π × D² ÷ 4",[V("A","Cross-Sectional Area","m²",x=>Math.PI*x.D*x.D/4),V("D","Diameter dalam","m",x=>Math.sqrt(4*x.A/Math.PI))]),
+F("Protection","Three-Phase Transformer Rated Current","I = kVA × 1000 ÷ (√3 × VLL)",[V("I","Arus nominal","A",x=>x.kVA*1000/(Math.sqrt(3)*x.VLL)),V("kVA","Transformer Rating","kVA",x=>Math.sqrt(3)*x.VLL*x.I/1000),V("VLL","Tegangan line","V",x=>x.kVA*1000/(Math.sqrt(3)*x.I))]),
+F("Protection","CT Secondary Current","Isec = Iprimary ÷ rasio CT",[V("Isec","Arus sekunder","A",x=>x.Iprimary/x.CTR),V("Iprimary","Primary Current","A",x=>x.Isec*x.CTR),V("CTR","CT Ratio (Primary/Secondary)","",x=>x.Iprimary/x.Isec)],"Masukkan rasio CT sebagai angka, misalnya 400 untuk CT 400/1 A."),
+F("Protection","Transformer Terminal Fault Current (Approximation)","Isc ≈ In × 100 ÷ Z%",[V("Isc","Arus hubung singkat","A",x=>x.In*100/x.Zpct),V("In","Arus nominal","A",x=>x.Isc*x.Zpct/100),V("Zpct","Impedansi transformator","%",x=>x.In*100/x.Isc)],"Transformer-only approximation assuming an infinite upstream source. Excludes upstream network, cable and motor contributions, X/R ratio and IEC 60909 correction factors. Not a protection study."),
+
+F("Unit Conversion","kPa to bar","bar = kPa ÷ 100",[V("bar","Pressure","bar",x=>x.kPa/100),V("kPa","Pressure","kPa",x=>x.bar*100)]),
+F("Unit Conversion","L/min to m³/h","m³/h = L/min × 0.06",[V("m3h","Flow Rate","m³/h",x=>x.Lmin*.06),V("Lmin","Flow Rate","L/min",x=>x.m3h/.06)]),
+F("Unit Conversion","m³/s to m³/h","m³/h = m³/s × 3600",[V("m3h","Flow Rate","m³/h",x=>x.m3s*3600),V("m3s","Flow Rate","m³/s",x=>x.m3h/3600)]),
+F("Unit Conversion","kW to kVA","kVA = kW ÷ PF",[V("kVA","Apparent Power","kVA",x=>x.kW/x.PF),V("kW","Active Power","kW",x=>x.kVA*x.PF),V("PF","Power factor","",x=>x.kW/x.kVA)])
+];
+const $=id=>document.getElementById(id);let current=null,last=null,history=[];
+$("formulaCount").textContent=formulas.length+" calculators";
+function init(){const cats=[...new Set(formulas.map(f=>f.cat))];$("category").innerHTML=cats.map(c=>`<option>${c}</option>`).join("");$("category").onchange=loadList;$("calc").onchange=loadFormula;$("target").onchange=renderInputs;$("calculate").onclick=calculate;$("reset").onclick=()=>{renderInputs();$("result").style.display="none";$("error").style.display="none"};$("pdf").onclick=()=>{if(!last){err("Calculate a result before exporting the PDF.");return}window.print()};$("saveHistory").onclick=saveHistory;loadList()}
+function loadList(){const cat=$("category").value;const arr=formulas.map((f,i)=>({...f,i})).filter(f=>f.cat===cat);$("calc").innerHTML=arr.map(f=>`<option value="${f.i}">${f.name}</option>`).join("");loadFormula()}
+function loadFormula(){current=formulas[+$("calc").value];$("baseFormula").textContent=current.base;$("target").innerHTML=current.vars.map(v=>`<option value="${v.k}">${v.label}${v.unit?" ("+v.unit+")":""}</option>`).join("");$("calcWarning").textContent="Verify results against the applicable standard, manufacturer data and actual installation conditions.";renderInputs();$("result").style.display="none"}
+function renderInputs(){const target=$("target").value;$("inputFields").innerHTML=current.vars.filter(v=>v.k!==target).map(v=>`<div class="field"><label for="in_${v.k}">${v.label}${v.unit?" ("+v.unit+")":""}</label><input id="in_${v.k}" type="number" step="any" inputmode="decimal" placeholder="Masukkan nilai"></div>`).join("");const out=current.vars.find(v=>v.k===target);$("targetHint").textContent="";$("result").style.display="none";$("error").style.display="none"}
+function fmt(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:7})}
+function err(s){$("error").textContent=s;$("error").style.display="block";$("result").style.display="none"}
+function calculate(){const target=$("target").value,vals={};let missing=[];current.vars.filter(v=>v.k!==target).forEach(v=>{const el=$("in_"+v.k);if(!el||el.value.trim()===""||!Number.isFinite(Number(el.value)))missing.push(v.label);else vals[v.k]=Number(el.value)});if(missing.length){err("Complete the required inputs: "+missing.join(", "));return}
+try{const v=current.vars.find(x=>x.k===target),ans=v.solve(vals);if(!Number.isFinite(ans))throw Error("Invalid result. Check the inputs and avoid division by zero or values outside the equation domain.");if(["PF","eta"].includes(target)&&ans>1.000001)throw Error("Result exceeds 1. Check PF/efficiency inputs; enter them as a ratio from 0 to 1.");const inputText=current.vars.filter(x=>x.k!==target).map(x=>x.label+": "+fmt(vals[x.k])+" "+x.unit).join("\n");last={category:current.cat,name:current.name,target:v.label,unit:v.unit,value:ans,formula:current.base,inputs:inputText,time:new Date().toLocaleString("en-US"),note:current.note};$("resultValue").textContent=fmt(ans)+" "+v.unit;$("resultDetail").textContent="Equation: "+current.base+"\nVariable solved: "+v.label+"\n\nInput data:\n"+inputText+"\n\nEngineering note: "+current.note+"\nTime: "+last.time;$("result").style.display="block";$("error").style.display="none";$("printReport").innerHTML=`<h2>NEXUS E&amp;I Calculation Report</h2><p>Category: ${last.category}<br>Calculation: ${last.name}<br>Time: ${last.time}</p><hr><p>Equation: ${last.formula}<br>Variable solved: ${last.target}</p><p>Input data:<br>${last.inputs.replaceAll("\n","<br>")}</p><h2>Result: ${fmt(ans)} ${v.unit}</h2><p>Engineering note: ${last.note}</p><p>Standards framework: IEC 60364-5-52 / IEC 60287 (cable systems); IEC 60909-0 (short-circuit studies); IEC 60534 (control valves); ISO 5167 (DP flow measurement); IEC 60751 (platinum RTDs); IEC 60034 (rotating machines), where applicable. This report does not certify compliance.</p><p>This calculation is an engineering aid, not a substitute for a complete design verification by a competent engineer.</p>`}
+catch(e){err(e.message||"Perhitungan gagal.")}}
+function saveHistory(){if(!last){err("There is no calculation result to save.");return}history.unshift({...last});$("history").innerHTML=history.map((h,i)=>`<div class="history-item"><b>${i+1}. ${h.name}: ${fmt(h.value)} ${h.unit}</b>${h.time} • ${h.target}</div>`).join("")}
+init();
+</script>
+</body></html>
